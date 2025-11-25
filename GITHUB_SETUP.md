@@ -13,22 +13,65 @@ This guide will help you push the photo-management-backend to GitHub.
    - **DO NOT** initialize with README, .gitignore, or license (we already have these)
 4. Click **"Create repository"**
 
-## Step 2: Add Remote and Push
+## Step 2: Set Up SSH Key (if not already done)
 
-After creating the repository, GitHub will show you commands. Use these commands:
+If you haven't set up SSH keys for GitHub:
+
+1. **Check if you have an SSH key:**
+   ```bash
+   ls -al ~/.ssh
+   ```
+   Look for `id_rsa.pub` or `id_ed25519.pub`
+
+2. **Generate a new SSH key (if needed):**
+   ```bash
+   ssh-keygen -t ed25519 -C "your_email@example.com"
+   # Press Enter to accept default file location
+   # Optionally set a passphrase
+   ```
+
+3. **Add SSH key to ssh-agent:**
+   ```bash
+   eval "$(ssh-agent -s)"
+   ssh-add ~/.ssh/id_ed25519
+   ```
+
+4. **Copy your public key:**
+   ```bash
+   cat ~/.ssh/id_ed25519.pub
+   # Copy the output
+   ```
+
+5. **Add to GitHub:**
+   - Go to GitHub → Settings → SSH and GPG keys
+   - Click "New SSH key"
+   - Paste your public key
+   - Click "Add SSH key"
+
+6. **Test SSH connection:**
+   ```bash
+   ssh -T git@github.com
+   ```
+   You should see: "Hi USERNAME! You've successfully authenticated..."
+
+## Step 3: Add Remote and Push
+
+After creating the repository, use SSH:
 
 ```bash
 cd /Users/jed/source/photo-management-backend
 
-# Add the remote repository (replace YOUR_USERNAME with your GitHub username)
-git remote add origin https://github.com/YOUR_USERNAME/photo-management-backend.git
-
-# Or if you prefer SSH:
-# git remote add origin git@github.com:YOUR_USERNAME/photo-management-backend.git
+# Add the remote repository using SSH (replace YOUR_USERNAME with your GitHub username)
+git remote add origin git@github.com:YOUR_USERNAME/photo-management-backend.git
 
 # Push to GitHub
 git branch -M main
 git push -u origin main
+```
+
+**Or use the helper script:**
+```bash
+./push-to-github.sh
 ```
 
 ## Step 3: Verify
@@ -45,6 +88,8 @@ If you have GitHub CLI installed:
 cd /Users/jed/source/photo-management-backend
 gh repo create photo-management-backend --public --source=. --remote=origin --push
 ```
+
+**Note:** GitHub CLI will use SSH if your GitHub account is configured with SSH keys.
 
 ## Next Steps
 

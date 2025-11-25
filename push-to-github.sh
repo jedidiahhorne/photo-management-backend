@@ -1,9 +1,11 @@
 #!/bin/bash
 # Script to push photo-management-backend to GitHub
+# Uses SSH authentication (git@github.com)
 
 set -e
 
 echo "🚀 Setting up GitHub repository for photo-management-backend"
+echo "📝 Using SSH authentication (git@github.com)"
 echo ""
 
 # Check if remote already exists
@@ -18,8 +20,9 @@ if git remote get-url origin > /dev/null 2>&1; then
         read -p "Enter repository name (default: photo-management-backend): " REPO_NAME
         REPO_NAME=${REPO_NAME:-photo-management-backend}
         
-        git remote set-url origin "https://github.com/${GITHUB_USERNAME}/${REPO_NAME}.git"
-        echo "✅ Remote updated!"
+        # Use SSH by default
+        git remote set-url origin "git@github.com:${GITHUB_USERNAME}/${REPO_NAME}.git"
+        echo "✅ Remote updated (SSH)!"
     fi
 else
     echo "📝 Setting up new remote..."
@@ -27,20 +30,11 @@ else
     read -p "Enter repository name (default: photo-management-backend): " REPO_NAME
     REPO_NAME=${REPO_NAME:-photo-management-backend}
     
-    echo ""
-    echo "Choose remote URL type:"
-    echo "1) HTTPS (https://github.com/...)"
-    echo "2) SSH (git@github.com:...)"
-    read -p "Enter choice (1 or 2): " URL_TYPE
-    
-    if [ "$URL_TYPE" = "2" ]; then
-        REMOTE_URL="git@github.com:${GITHUB_USERNAME}/${REPO_NAME}.git"
-    else
-        REMOTE_URL="https://github.com/${GITHUB_USERNAME}/${REPO_NAME}.git"
-    fi
+    # Use SSH by default
+    REMOTE_URL="git@github.com:${GITHUB_USERNAME}/${REPO_NAME}.git"
     
     git remote add origin "$REMOTE_URL"
-    echo "✅ Remote added: $REMOTE_URL"
+    echo "✅ Remote added (SSH): $REMOTE_URL"
 fi
 
 echo ""
